@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Corporate Training Module</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --card: #101729;
+      --card-alt: #151c30;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --accent-strong: rgba(79, 70, 229, 0.3);
+      --accent-2: #22c55e;
+      --text: #f9fafb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --shadow-soft: 0 22px 45px rgba(15, 23, 42, 0.75);
+      --radius-xl: 18px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 52%, #000 100%);
+      color: var(--text);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 18px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1200px;
+      background: linear-gradient(145deg, rgba(15,23,42,0.96), rgba(2,6,23,0.96));
+      border-radius: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: var(--shadow-soft);
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .glow {
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0% -10%, rgba(56,189,248,0.14), transparent 55%),
+        radial-gradient(circle at 100% 0%, rgba(129,140,248,0.22), transparent 60%),
+        radial-gradient(circle at 50% 120%, rgba(45,212,191,0.1), transparent 60%);
+      opacity: 0.9;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      z-index: -1;
+    }
+
+    header {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #e5e7eb, #4f46e5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e5e7eb;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 12px 30px rgba(15,23,42,0.6);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-text span:first-child {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .brand-text span:last-child {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .module-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15,23,42,0.7);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .module-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent-2);
+      box-shadow: 0 0 0 4px rgba(34,197,94,0.25);
+    }
+
+    .header-main {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .module-title {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .module-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    select {
+      background: rgba(15,23,42,0.9);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 7px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .pill {
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at 0 0, rgba(148,163,184,0.22), transparent 55%), var(--card);
+      border: 1px solid var(--border-subtle);
+      padding: 14px 16px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(79,70,229,0.24), transparent 60%);
+      opacity: 0.21;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148,163,184,0.4);
+      background: rgba(15,23,42,0.8);
+      color: var(--text-muted);
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .objectives-list {
+      list-style: none;
+      padding: 0;
+      margin: 6px 0 0;
+      display: grid;
+      grid-template-columns: minmax(0,1fr);
+      gap: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .objectives-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .objective-bullet {
+      margin-top: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-2);
+    }
+
+    .lessons {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: minmax(0,1fr);
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lesson-card {
+      border-radius: 14px;
+      background: radial-gradient(circle at 0 0, rgba(15,118,110,0.28), transparent 60%), var(--card-alt);
+      border: 1px solid rgba(148,163,184,0.32);
+      padding: 8px 10px;
+    }
+
+    .lesson-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .lesson-body {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .lesson-body ul {
+      padding-left: 16px;
+      margin: 4px 0 0;
+    }
+
+    .lesson-body li {
+      margin-bottom: 2px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      border-radius: var(--radius-pill);
+      background: rgba(15,23,42,0.9);
+      border: 1px dashed rgba(148,163,184,0.4);
+      font-size: 11px;
+      padding: 3px 9px;
+      color: var(--text-muted);
+    }
+
+    .quiz-intro {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .question {
+      margin-bottom: 10px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      background: rgba(15,23,42,0.85);
+      border: 1px solid rgba(148,163,184,0.32);
+    }
+
+    .question-text {
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .options {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 4px;
+    }
+
+    .options li {
+      font-size: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .options input[type="radio"] {
+      margin-top: 2px;
+      accent-color: var(--accent);
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), #22c55e);
+      color: white;
+      box-shadow: 0 12px 30px rgba(15,23,42,0.8);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.secondary {
+      background: rgba(15,23,42,0.9);
+      color: var(--text-muted);
+      border: 1px solid rgba(148,163,184,0.45);
+      box-shadow: none;
+    }
+
+    .result-pill {
+      font-size: 12px;
+      border-radius: var(--radius-pill);
+      padding: 6px 11px;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: rgba(15,23,42,0.9);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .result-pill span.score {
+      font-weight: 600;
+      color: var(--accent-2);
+    }
+
+    .result-pill span.bad {
+      color: #f97373;
+    }
+
+    .small {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .footer-note {
+      text-align: right;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="glow"></div>
+    <header>
+      <div class="brand">
+        <div class="logo-circle">CT</div>
+        <div class="brand-text">
+          <span>Corporate Training Suite</span>
+          <span id="headerModuleTitle">Loading module...</span>
+        </div>
+      </div>
+      <div class="header-main">
+        <div class="module-badge">
+          <div class="module-badge-dot"></div>
+          <span id="moduleBadgeText">Active Module</span>
+        </div>
+        <p class="module-subtitle" id="moduleSubtitle">
+          Modern, AI-enhanced corporate learning experience.
+        </p>
+      </div>
+      <div class="header-controls">
+        <select id="moduleSelect"></select>
+        <div class="pill">
+          Lessons: <strong id="lessonCount">0</strong>
+        </div>
+        <div class="pill">
+          Knowledge checks: <strong id="questionCount">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Learning Objectives</div>
+            <div class="card-subtitle">What you will be able to do by the end of this module.</div>
+          </div>
+          <div class="chip">
+            <span class="chip-dot"></span>
+            Guided Module
+          </div>
+        </div>
+        <ul class="objectives-list" id="objectivesList"></ul>
+
+        <div class="tag-row">
+          <div class="tag">Self-paced</div>
+          <div class="tag">Interactive</div>
+          <div class="tag">SCORM-ready (via iFrame)</div>
+        </div>
+
+        <h3 style="font-size:13px;margin:12px 0 6px;">Lessons</h3>
+        <div class="lessons" id="lessonsContainer"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Knowledge Check</div>
+            <div class="card-subtitle">Short quiz to confirm understanding. Your answers are not stored.</div>
+          </div>
+          <div class="chip">
+            <span class="chip-dot" style="background: var(--accent-2);"></span>
+            Instant Feedback
+          </div>
+        </div>
+        <p class="quiz-intro">
+          Answer the questions below. When you submit, you’ll see which answers were correct and brief explanations.
+        </p>
+        <form id="quizForm"></form>
+        <div class="btn-row">
+          <button type="button" id="submitQuizBtn">
+            <span>Submit Answers</span>
+          </button>
+          <button type="button" class="secondary" id="resetQuizBtn">
+            Reset
+          </button>
+          <div class="result-pill" id="quizResult" style="display:none;">
+            Score: <span class="score" id="scoreText"></span>
+            <span class="small" id="scoreMessage"></span>
+          </div>
+        </div>
+        <p class="footer-note">
+          Tip: You can revisit the content and adjust your answers at any time.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // --- COURSE DATA --------------------------------------------------------
+    const modules = [
+      {
+        id: "1",
+        title: "New Hire Orientation & Company Values",
+        subtitle: "A modern, welcoming introduction to your organization.",
+        objectives: [
+          "Understand the company’s mission, vision, and core values.",
+          "Identify key communication channels and how to use them.",
+          "Recognize expectations for professionalism and workplace behavior.",
+          "Know what to focus on during the first 30–90 days."
+        ],
+        lessons: [
+          {
+            title: "Welcome to the Organization",
+            body: `
+              <p>In this lesson, learners receive a warm, structured welcome that sets expectations and builds confidence.</p>
+              <ul>
+                <li>Overview of the company’s story and purpose.</li>
+                <li>How teams are structured and how work flows.</li>
+                <li>What success looks like in the first 30–90 days.</li>
+              </ul>
+            `
+          },
+          {
+            title: "Mission, Vision & Values",
+            body: `
+              <p>Clarify the principles that guide decisions across the business.</p>
+              <ul>
+                <li>Mission: why the organization exists.</li>
+                <li>Vision: where the organization is going.</li>
+                <li>Values: how people are expected to show up every day.</li>
+              </ul>
+            `
+          },
+          {
+            title: "How We Work: Communication & Norms",
+            body: `
+              <p>Define the norms that support effective collaboration.</p>
+              <ul>
+                <li>Channels: email, chat, meetings, project tools.</li>
+                <li>Response-time expectations and availability.</li>
+                <li>Escalation paths for questions and issues.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            question: "Which statement best describes the purpose of company values?",
+            options: [
+              "They exist mainly for marketing and branding materials.",
+              "They guide everyday decisions and behavior across the organization.",
+              "They describe the exact tasks each employee must complete.",
+              "They are only relevant for senior leadership."
+            ],
+            answer: 1,
+            explanation: "Values define how people are expected to behave and decide, regardless of their role."
+          },
+          {
+            question: "During your first weeks, what is the most important action to take?",
+            options: [
+              "Ignore questions so you appear self-sufficient.",
+              "Immediately change existing processes to your preferred style.",
+              "Learn how communication channels work and clarify expectations.",
+              "Focus only on tasks assigned to you, not relationships."
+            ],
+            answer: 2,
+            explanation: "Understanding channels and expectations helps you integrate faster and avoid miscommunication."
+          },
+          {
+            question: "Which of the following is a healthy way to align to company culture?",
+            options: [
+              "Mirror values in your decisions and ask for feedback on how you are doing.",
+              "Wait for annual reviews to understand whether you fit.",
+              "Assume culture is fixed and cannot be influenced.",
+              "Focus only on your individual performance metrics."
+            ],
+            answer: 0,
+            explanation: "Actively using values and seeking feedback reinforces a strong, aligned culture."
+          }
+        ]
+      },
+      {
+        id: "2",
+        title: "Workplace Conduct, Ethics & Anti-Harassment",
+        subtitle: "Clear, respectful expectations for professional behavior.",
+        objectives: [
+          "Recognize examples of professional and unprofessional conduct.",
+          "Understand what harassment is and how it can appear.",
+          "Know how to report concerns or incidents safely.",
+          "Understand the role of ethics in daily decision-making."
+        ],
+        lessons: [
+          {
+            title: "Professional Conduct & Behavior",
+            body: `
+              <p>Set a shared definition of professionalism for all employees.</p>
+              <ul>
+                <li>Respectful communication and boundaries.</li>
+                <li>Inclusive behavior with colleagues and customers.</li>
+                <li>Impact of conduct on trust and team performance.</li>
+              </ul>
+            `
+          },
+          {
+            title: "Understanding Harassment & Discrimination",
+            body: `
+              <p>Identify behaviors that create hostile or unsafe environments.</p>
+              <ul>
+                <li>Definitions of harassment and discrimination.</li>
+                <li>Subtle vs. overt behaviors and microaggressions.</li>
+                <li>Examples of language and actions that are not acceptable.</li>
+              </ul>
+            `
+          },
+          {
+            title: "Reporting & Escalation",
+            body: `
+              <p>Give employees a clear roadmap for speaking up.</p>
+              <ul>
+                <li>Internal reporting options and confidentiality.</li>
+                <li>What to document and when.</li>
+                <li>Protection from retaliation.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            question: "Which is the best definition of workplace harassment?",
+            options: [
+              "Any disagreement between colleagues.",
+              "Any behavior that makes someone slightly uncomfortable.",
+              "Unwelcome conduct based on protected characteristics that creates a hostile environment.",
+              "Only physical actions such as pushing or hitting."
+            ],
+            answer: 2,
+            explanation: "Harassment involves unwelcome conduct that is severe or pervasive enough to create a hostile environment."
+          },
+          {
+            question: "If you witness potential harassment, what should you do first?",
+            options: [
+              "Ignore it; it’s not your responsibility.",
+              "Immediately post about it on social media.",
+              "Follow your organization’s reporting process or speak to a trusted leader/HR.",
+              "Confront the person publicly in front of others."
+            ],
+            answer: 2,
+            explanation: "Using official reporting channels ensures the concern is documented and addressed appropriately."
+          },
+          {
+            question: "Why is documentation important when reporting an incident?",
+            options: [
+              "It helps leadership respond with clear facts and timelines.",
+              "It guarantees a specific outcome.",
+              "It replaces the need for any conversation.",
+              "It is mainly to create more paperwork."
+            ],
+            answer: 0,
+            explanation: "Documentation supports fair, timely responses and reduces ambiguity."
+          }
+        ]
+      },
+      {
+        id: "3",
+        title: "Cybersecurity Awareness",
+        subtitle: "Protecting systems, data, and people in a digital environment.",
+        objectives: [
+          "Identify common cyber threats such as phishing and malware.",
+          "Apply secure password and MFA practices.",
+          "Recognize suspicious messages, links, and attachments.",
+          "Know how to respond and report potential security incidents."
+        ],
+        lessons: [
+          {
+            title: "Common Cyber Threats",
+            body: `
+              <p>Make employees aware of everyday risks.</p>
+              <ul>
+                <li>Phishing, malware, ransomware, and social engineering.</li>
+                <li>Business email compromise and fake invoices.</li>
+                <li>How small mistakes can create big vulnerabilities.</li>
+              </ul>
+            `
+          },
+          {
+            title: "Passwords & Multi-Factor Authentication (MFA)",
+            body: `
+              <p>Reinforce modern authentication habits.</p>
+              <ul>
+                <li>Use of passphrases and password managers.</li>
+                <li>MFA as a core defense layer.</li>
+                <li>Why password reuse is high risk.</li>
+              </ul>
+            `
+          },
+          {
+            title: "Spotting Phishing & Social Engineering",
+            body: `
+              <p>Train pattern recognition for suspicious messages.</p>
+              <ul>
+                <li>Urgency, fear, and “too good to be true” offers.</li>
+                <li>Look-alike domains and spoofed senders.</li>
+                <li>Verifying requests through secondary channels.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            question: "Which sign most strongly suggests a phishing email?",
+            options: [
+              "It is from someone you have emailed before.",
+              "It has spelling and grammar that are 100% correct.",
+              "It urges immediate action and asks you to bypass normal processes.",
+              "It contains an internal company logo."
+            ],
+            answer: 2,
+            explanation: "Attackers create urgency to bypass critical thinking and controls."
+          },
+          {
+            question: "Which is the safest password practice?",
+            options: [
+              "Using the same strong password everywhere.",
+              "Writing passwords on a sticky note near your desk.",
+              "Using unique passphrases and a password manager.",
+              "Only changing passwords when forced by IT."
+            ],
+            answer: 2,
+            explanation: "Unique passphrases + managers reduce reuse and improve security."
+          },
+          {
+            question: "If you suspect your account is compromised, what should you do?",
+            options: [
+              "Wait to see if any damage occurs.",
+              "Tell a coworker but take no further action.",
+              "Immediately change your password and contact IT/security.",
+              "Delete all your emails to hide evidence."
+            ],
+            answer: 2,
+            explanation: "Rapid reporting and password change reduces impact."
+          }
+        ]
+      },
+      {
+        id: "4",
+        title: "Data Privacy & Confidentiality",
+        subtitle: "Protecting personal and sensitive information.",
+        objectives: [
+          "Differentiate between public, internal, and confidential information.",
+          "Understand what constitutes personal and sensitive data.",
+          "Know how and where to store sensitive information.",
+          "Follow secure data-sharing and retention practices."
+        ],
+        lessons: [
+          {
+            title: "Types of Information",
+            body: `
+              <p>Clarify how information should be handled.</p>
+              <ul>
+                <li>Public vs. internal vs. confidential.</li>
+                <li>Customer, employee, and partner data.</li>
+                <li>Special categories of sensitive information.</li>
+              </ul>
+            `
+          },
+          {
+            title: "Handling & Storage",
+            body: `
+              <p>Explain correct handling and storage behaviors.</p>
+              <ul>
+                <li>Encrypted vs. unencrypted locations.</li>
+                <li>Clean desk and screen lock practices.</li>
+                <li>Backups and retention periods.</li>
+              </ul>
+            `
+          },
+          {
+            title: "Sharing & Remote Work",
+            body: `
+              <p>Focus on everyday sharing and remote situations.</p>
+              <ul>
+                <li>Using approved channels and tools.</li>
+                <li>Avoiding personal email or devices for sensitive work.</li>
+                <li>Handling data in public or shared spaces.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            question: "Which of the following is considered confidential information?",
+            options: [
+              "A publicly available marketing brochure.",
+              "An employee’s home address and national ID number.",
+              "A company’s posted holiday schedule.",
+              "The office Wi-Fi name visible to guests."
+            ],
+            answer: 1,
+            explanation: "Personal identifiers and similar data require careful protection."
+          },
+          {
+            question: "How should sensitive data be shared internally?",
+            options: [
+              "Via any convenient channel, including personal messaging apps.",
+              "Only through approved, secure channels defined by the organization.",
+              "Printed and placed on a shared desk for later pickup.",
+              "Saved on an unsecured personal device for convenience."
+            ],
+            answer: 1,
+            explanation: "Approved tools are configured to protect data appropriately."
+          },
+          {
+            question: "Why is remote work a particular risk for data privacy?",
+            options: [
+              "Because remote workers are automatically less trustworthy.",
+              "Because home environments always have malicious actors.",
+              "Because unsecured networks and shared spaces can expose sensitive data.",
+              "Because company policies don’t apply outside the office."
+            ],
+            answer: 2,
+            explanation: "Remote settings increase exposure to insecure networks and environments."
+          }
+        ]
+      },
+      {
+        id: "5",
+        title: "Workplace Safety & Emergency Preparedness",
+        subtitle: "Building habits that reduce risk and improve response.",
+        objectives: [
+          "Recognize every employee’s role in safety.",
+          "Identify common workplace hazards and how to prevent them.",
+          "Understand emergency procedures and communication paths.",
+          "Know how to report incidents and near misses."
+        ],
+        lessons: [
+          {
+            title: "Safety as a Shared Responsibility",
+            body: `
+              <p>Emphasize that safety is not just a facilities issue.</p>
+              <ul>
+                <li>Everyone’s role in noticing and speaking up.</li>
+                <li>How culture impacts safety outcomes.</li>
+                <li>Near misses as learning opportunities.</li>
+              </ul>
+            `
+          },
+          {
+            title: "Common Hazards & Ergonomics",
+            body: `
+              <p>Cover universal risks across office and light industrial settings.</p>
+              <ul>
+                <li>Trips, slips, and falls.</li>
+                <li>Strain from poor workstation setup.</li>
+                <li>Housekeeping and clear walkways.</li>
+              </ul>
+            `
+          },
+          {
+            title: "Emergency Procedures & Reporting",
+            body: `
+              <p>Clarify what to do when incidents occur.</p>
+              <ul>
+                <li>Evacuation, shelter-in-place, and alarm systems.</li>
+                <li>Who to contact during and after an incident.</li>
+                <li>How to document injuries and hazards.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            question: "Why is reporting near misses important?",
+            options: [
+              "It creates extra paperwork but no real value.",
+              "It helps identify risks before they cause harm.",
+              "It is only required in manufacturing environments.",
+              "It allows employees to blame others."
+            ],
+            answer: 1,
+            explanation: "Near misses are early warnings that something in the system needs attention."
+          },
+          {
+            question: "Which is an example of a common office hazard?",
+            options: [
+              "A clear, unobstructed hallway.",
+              "Cables running across walkways without covers.",
+              "Proper lighting and signage.",
+              "Securely stored supplies."
+            ],
+            answer: 1,
+            explanation: "Uncovered cables in walkways can easily cause trips or falls."
+          },
+          {
+            question: "In an emergency, what is most important?",
+            options: [
+              "Stopping to gather all your personal belongings.",
+              "Ignoring alarms if you believe it’s a drill.",
+              "Following established procedures and instructions quickly.",
+              "Waiting for written confirmation before acting."
+            ],
+            answer: 2,
+            explanation: "Timely response according to procedures can save lives."
+          }
+        ]
+      },
+      {
+        id: "6",
+        title: "Effective Communication & Collaboration",
+        subtitle: "Clarity, respect, and alignment in everyday exchanges.",
+        objectives: [
+          "Write clear, concise messages in digital channels.",
+          "Use meetings deliberately and productively.",
+          "Navigate disagreements while maintaining respect.",
+          "Apply escalation paths when issues arise."
+        ],
+        lessons: [
+          {
+            title: "Foundations of Professional Communication",
+            body: `
+              <p>Set shared standards for high-quality communication.</p>
+              <ul>
+                <li>Choosing the right channel for the message.</li>
+                <li>Clarity, tone, and brevity.</li>
+                <li>Assuming positive intent.</li>
+              </ul>
+            `
+          },
+          {
+            title: "Digital Collaboration Tools",
+            body: `
+              <p>Help employees use chat and video tools effectively.</p>
+              <ul>
+                <li>Channel organization and tagging people appropriately.</li>
+                <li>Meeting prep, agendas, and follow-ups.</li>
+                <li>Respecting focus time and availability signals.</li>
+              </ul>
+            `
+          },
+          {
+            title: "Disagreement & Escalation",
+            body: `
+              <p>Normalize constructive disagreement and escalation.</p>
+              <ul>
+                <li>Addressing issues early and privately.</li>
+                <li>Escalating when decisions stall or risk increases.</li>
+                <li>Documenting agreements and next steps.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            question: "Which message is most appropriate for instant messaging tools?",
+            options: [
+              "A quick question needing a timely response.",
+              "A long, detailed policy update.",
+              "Formal performance review feedback.",
+              "Confidential HR information."
+            ],
+            answer: 0,
+            explanation: "Chat tools work best for timely, lightweight communication."
+          },
+          {
+            question: "What makes a meeting most effective?",
+            options: [
+              "Scheduling it as soon as a topic appears.",
+              "Having a clear agenda, purpose, and follow-up notes.",
+              "Inviting as many people as possible.",
+              "Keeping cameras off and multitasking."
+            ],
+            answer: 1,
+            explanation: "Structure and clarity help meetings produce concrete outcomes."
+          },
+          {
+            question: "When should you escalate an issue?",
+            options: [
+              "When a decision is stuck and impacting work or risk.",
+              "Whenever you slightly disagree with a teammate.",
+              "Only after a year of unresolved problems.",
+              "Never; escalation is always negative."
+            ],
+            answer: 0,
+            explanation: "Escalation is healthy when it unblocks work or mitigates risk."
+          }
+        ]
+      },
+      {
+        id: "7",
+        title: "Productivity with Microsoft 365",
+        subtitle: "Working smarter in Outlook, Teams, and SharePoint.",
+        objectives: [
+          "Use Outlook to manage email and calendar effectively.",
+          "Collaborate using Teams for chat and meetings.",
+          "Store and share files appropriately in SharePoint/OneDrive.",
+          "Apply simple workflows to reduce chaos and context switching."
+        ],
+        lessons: [
+          {
+            title: "Outlook Essentials",
+            body: `
+              <p>Reduce inbox overload and missed commitments.</p>
+              <ul>
+                <li>Using folders, rules, and categories.</li>
+                <li>Time-blocking via calendar.</li>
+                <li>Clear, actionable subject lines.</li>
+              </ul>
+            `
+          },
+          {
+            title: "Teams Collaboration",
+            body: `
+              <p>Encourage structured collaboration in Teams.</p>
+              <ul>
+                <li>Channels vs. chats and when to use each.</li>
+                <li>Effective meeting setup and recording.</li>
+                <li>File sharing within channels.</li>
+              </ul>
+            `
+          },
+          {
+            title: "SharePoint & OneDrive",
+            body: `
+              <p>Improve file organization and access.</p>
+              <ul>
+                <li>Shared vs. personal storage.</li>
+                <li>Version history and co-authoring.</li>
+                <li>Permissions and sharing settings.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            question: "Which is a best practice in Outlook?",
+            options: [
+              "Keeping all emails in the inbox indefinitely.",
+              "Using rules and categories to organize messages.",
+              "Replying to every email immediately, regardless of importance.",
+              "Never using calendar appointments."
+            ],
+            answer: 1,
+            explanation: "Rules and categories help you focus on what matters most."
+          },
+          {
+            question: "When should you use a Teams channel instead of a private chat?",
+            options: [
+              "When the information should be visible to a wider group.",
+              "When you want the conversation to remain hidden.",
+              "When sharing personal, non-work topics.",
+              "When you do not want to create a record of the conversation."
+            ],
+            answer: 0,
+            explanation: "Channels make conversations transparent and searchable."
+          },
+          {
+            question: "What is an advantage of storing files in SharePoint?",
+            options: [
+              "Files cannot be accessed by others.",
+              "There is no version control.",
+              "Teams can co-author and use permissions effectively.",
+              "Files are removed from backups."
+            ],
+            answer: 2,
+            explanation: "SharePoint enables shared access, versioning, and permissions."
+          }
+        ]
+      },
+      {
+        id: "8",
+        title: "Customer Service Fundamentals",
+        subtitle: "Delivering consistent, respectful, and effective service.",
+        objectives: [
+          "Demonstrate empathy and clarity in customer interactions.",
+          "Use frameworks for handling difficult conversations.",
+          "Understand when and how to escalate issues.",
+          "Document customer interactions appropriately."
+        ],
+        lessons: [
+          {
+            title: "Mindset & Tone",
+            body: `
+              <p>Lay the foundation for a service-focused culture.</p>
+              <ul>
+                <li>Seeing from the customer’s perspective.</li>
+                <li>Maintaining calm and professionalism.</li>
+                <li>Avoiding blame and defensiveness.</li>
+              </ul>
+            `
+          },
+          {
+            title: "Handling Difficult Interactions",
+            body: `
+              <p>Give employees tools to manage challenging moments.</p>
+              <ul>
+                <li>Active listening and clarifying questions.</li>
+                <li>De-escalation phrases and techniques.</li>
+                <li>Knowing personal and policy boundaries.</li>
+              </ul>
+            `
+          },
+          {
+            title: "Escalation & Documentation",
+            body: `
+              <p>Clarify when and how to involve others.</p>
+              <ul>
+                <li>Criteria for escalation to supervisors or specialists.</li>
+                <li>What to document and where.</li>
+                <li>Closing the loop with customers.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            question: "What is the first step when dealing with an upset customer?",
+            options: [
+              "Explain why they are wrong.",
+              "Tell them to calm down.",
+              "Listen actively and reflect their concern back.",
+              "Immediately escalate without listening."
+            ],
+            answer: 2,
+            explanation: "Empathy and understanding open the door to resolution."
+          },
+          {
+            question: "Why is documentation important?",
+            options: [
+              "It helps track patterns and supports follow-up.",
+              "It replaces the need to talk to customers.",
+              "It is only used for performance evaluation.",
+              "It has little value compared to memory."
+            ],
+            answer: 0,
+            explanation: "Documentation enables consistent service and learning."
+          },
+          {
+            question: "When should you escalate a customer issue?",
+            options: [
+              "When it exceeds your authority or expertise.",
+              "Whenever the customer raises their voice.",
+              "Only when the customer threatens to leave.",
+              "Never; escalation is always failure."
+            ],
+            answer: 0,
+            explanation: "Escalation is appropriate when you cannot resolve within your role."
+          }
+        ]
+      },
+      {
+        id: "9",
+        title: "Time Management & Prioritization",
+        subtitle: "Doing the right work at the right time.",
+        objectives: [
+          "Apply simple frameworks to prioritize tasks.",
+          "Plan focused work blocks and reduce interruptions.",
+          "Use tools to track commitments and deadlines.",
+          "Identify and reduce time-wasting habits."
+        ],
+        lessons: [
+          {
+            title: "Understanding Your Workload",
+            body: `
+              <p>Increase awareness of what actually fills the day.</p>
+              <ul>
+                <li>Capturing tasks and commitments.</li>
+                <li>Distinguishing urgent vs. important.</li>
+                <li>Identifying recurring patterns.</li>
+              </ul>
+            `
+          },
+          {
+            title: "Prioritization Frameworks",
+            body: `
+              <p>Give employees simple mental models.</p>
+              <ul>
+                <li>Eisenhower matrix (urgent/important).</li>
+                <li>80/20 rule for impact.</li>
+                <li>Grouping similar tasks.</li>
+              </ul>
+            `
+          },
+          {
+            title: "Creating a Sustainable Plan",
+            body: `
+              <p>Turn theory into daily practice.</p>
+              <ul>
+                <li>Time blocking and focus windows.</li>
+                <li>Managing interruptions.</li>
+                <li>Weekly review habits.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            question: "Which task should generally be prioritized?",
+            options: [
+              "Urgent but low-impact busywork.",
+              "Non-urgent but high-impact strategic work.",
+              "Tasks that are fun but unrelated to goals.",
+              "Tasks others could do more efficiently."
+            ],
+            answer: 1,
+            explanation: "High-impact work drives long-term results and should be protected."
+          },
+          {
+            question: "What is a key benefit of time blocking?",
+            options: [
+              "It guarantees nothing unexpected will happen.",
+              "It creates rigid schedules that cannot change.",
+              "It protects focused time for important work.",
+              "It eliminates the need for breaks."
+            ],
+            answer: 2,
+            explanation: "Blocking time helps you carve out space for deep work."
+          },
+          {
+            question: "Why is a weekly review helpful?",
+            options: [
+              "It is a formality with no real impact.",
+              "It helps you realign tasks with priorities and deadlines.",
+              "It allows you to skip daily planning.",
+              "It replaces communication with your manager."
+            ],
+            answer: 1,
+            explanation: "Reviewing regularly allows you to course-correct and plan effectively."
+          }
+        ]
+      },
+      {
+        id: "10",
+        title: "Anti-Phishing, Social Engineering & Scam Prevention",
+        subtitle: "Deepening defenses against targeted attacks.",
+        objectives: [
+          "Recognize sophisticated phishing and impersonation attempts.",
+          "Apply verification processes before acting on unusual requests.",
+          "Understand business email compromise and related scams.",
+          "Know how and when to report suspicious activity."
+        ],
+        lessons: [
+          {
+            title: "How Attackers Think",
+            body: `
+              <p>Help employees see patterns behind social engineering.</p>
+              <ul>
+                <li>Why humans are often the primary target.</li>
+                <li>Common psychological levers (urgency, fear, curiosity).</li>
+                <li>Real-world examples of successful attacks.</li>
+              </ul>
+            `
+          },
+          {
+            title: "Recognizing Advanced Phishing",
+            body: `
+              <p>Move beyond the obvious red flags.</p>
+              <ul>
+                <li>Look-alike domains and subtle sender changes.</li>
+                <li>Requests to bypass normal process or controls.</li>
+                <li>Use of real names and internal language.</li>
+              </ul>
+            `
+          },
+          {
+            title: "Verification & Reporting",
+            body: `
+              <p>Provide clear actions for employees to follow.</p>
+              <ul>
+                <li>Out-of-band verification for sensitive requests.</li>
+                <li>When to pause and ask a second person.</li>
+                <li>How to report and who to notify.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            question: "A message appears to come from your CEO asking for urgent gift card purchases. What should you do?",
+            options: [
+              "Comply immediately to avoid delays.",
+              "Reply with the card numbers to show responsiveness.",
+              "Verify the request through a known, separate channel before acting.",
+              "Forward the email to your personal account."
+            ],
+            answer: 2,
+            explanation: "High-risk, unusual requests should be verified independently."
+          },
+          {
+            question: "Which is a key indicator of business email compromise?",
+            options: [
+              "A routine reminder about benefits enrollment.",
+              "A sudden change in payment instructions from a vendor.",
+              "An internal newsletter from HR.",
+              "A calendar invite to a recurring team meeting."
+            ],
+            answer: 1,
+            explanation: "Unauthorized changes in payment details are a common scam pattern."
+          },
+          {
+            question: "If you clicked a suspicious link, what is the best immediate step?",
+            options: [
+              "Delete your browsing history.",
+              "Ignore it if nothing obvious happened.",
+              "Disconnect from the network and contact IT/security right away.",
+              "Forward the link to colleagues to ask if it looks safe."
+            ],
+            answer: 2,
+            explanation: "Quickly involving IT/security limits potential damage."
+          }
+        ]
+      }
+    ];
+
+    // --- HELPERS ------------------------------------------------------------
+    function getModuleFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("module");
+      if (!id) return modules[0];
+      const found = modules.find(m => m.id === id);
+      return found || modules[0];
+    }
+
+    function renderModule(mod) {
+      // Header
+      document.getElementById("headerModuleTitle").textContent = mod.title;
+      document.getElementById("moduleBadgeText").textContent = "Module " + mod.id;
+      document.getElementById("moduleSubtitle").textContent = mod.subtitle || "";
+
+      // Objectives
+      const objList = document.getElementById("objectivesList");
+      objList.innerHTML = "";
+      mod.objectives.forEach(o => {
+        const li = document.createElement("li");
+        li.innerHTML = `<div class="objective-bullet"></div><div>${o}</div>`;
+        objList.appendChild(li);
+      });
+
+      // Lessons
+      const lessonsEl = document.getElementById("lessonsContainer");
+      lessonsEl.innerHTML = "";
+      mod.lessons.forEach((lesson, idx) => {
+        const div = document.createElement("div");
+        div.className = "lesson-card";
+        div.innerHTML = `
+          <div class="lesson-title">Lesson ${idx + 1}: ${lesson.title}</div>
+          <div class="lesson-body">${lesson.body}</div>
+        `;
+        lessonsEl.appendChild(div);
+      });
+
+      // Quiz
+      const quizForm = document.getElementById("quizForm");
+      quizForm.innerHTML = "";
+      mod.quiz.forEach((q, qIndex) => {
+        const questionDiv = document.createElement("div");
+        questionDiv.className = "question";
+        const optionsHtml = q.options.map((opt, optIndex) => {
+          return `
+            <li>
+              <input type="radio" name="q${qIndex}" id="q${qIndex}_opt${optIndex}" value="${optIndex}">
+              <label for="q${qIndex}_opt${optIndex}">${opt}</label>
+            </li>
+          `;
+        }).join("");
+        questionDiv.innerHTML = `
+          <div class="question-text">${qIndex + 1}. ${q.question}</div>
+          <ul class="options">
+            ${optionsHtml}
+          </ul>
+          <div class="small" id="explanation_${qIndex}" style="display:none;margin-top:4px;"></div>
+        `;
+        quizForm.appendChild(questionDiv);
+      });
+
+      document.getElementById("lessonCount").textContent = mod.lessons.length;
+      document.getElementById("questionCount").textContent = mod.quiz.length;
+      // Reset result
+      document.getElementById("quizResult").style.display = "none";
+    }
+
+    // --- INIT ---------------------------------------------------------------
+    const moduleSelect = document.getElementById("moduleSelect");
+    modules.forEach(m => {
+      const opt = document.createElement("option");
+      opt.value = m.id;
+      opt.textContent = `Module ${m.id} – ${m.title}`;
+      moduleSelect.appendChild(opt);
+    });
+
+    const initialModule = getModuleFromURL();
+    moduleSelect.value = initialModule.id;
+    renderModule(initialModule);
+
+    moduleSelect.addEventListener("change", () => {
+      const selected = modules.find(m => m.id === moduleSelect.value);
+      // Update URL query param without reloading
+      const url = new URL(window.location.href);
+      url.searchParams.set("module", selected.id);
+      window.history.replaceState({}, "", url.toString());
+      renderModule(selected);
+    });
+
+    // --- QUIZ HANDLERS ------------------------------------------------------
+    document.getElementById("submitQuizBtn").addEventListener("click", () => {
+      const currentId = moduleSelect.value;
+      const mod = modules.find(m => m.id === currentId);
+      let correct = 0;
+      let total = mod.quiz.length;
+
+      mod.quiz.forEach((q, qIndex) => {
+        const selected = document.querySelector(`input[name="q${qIndex}"]:checked`);
+        const explanationEl = document.getElementById(`explanation_${qIndex}`);
+        if (!selected) {
+          explanationEl.style.display = "block";
+          explanationEl.innerHTML = `<span class="bad">No answer selected.</span> ${q.explanation}`;
+          return;
+        }
+        const chosenIndex = parseInt(selected.value, 10);
+        if (chosenIndex === q.answer) {
+          correct++;
+          explanationEl.style.display = "block";
+          explanationEl.innerHTML = `<span class="score">Correct.</span> ${q.explanation}`;
+        } else {
+          explanationEl.style.display = "block";
+          explanationEl.innerHTML = `<span class="bad">Not quite.</span> ${q.explanation}`;
+        }
+      });
+
+      const scorePct = Math.round((correct / total) * 100);
+      const scoreText = `${correct}/${total} (${scorePct}%)`;
+      document.getElementById("scoreText").textContent = scoreText;
+
+      let msg = "";
+      if (scorePct === 100) msg = "Excellent mastery.";
+      else if (scorePct >= 80) msg = "Strong understanding, minor gaps.";
+      else if (scorePct >= 60) msg = "Good start; review key lessons.";
+      else msg = "Consider revisiting the content.";
+
+      document.getElementById("scoreMessage").textContent = msg;
+      const resultEl = document.getElementById("quizResult");
+      resultEl.style.display = "inline-flex";
+      // Color tweak
+      if (scorePct >= 80) {
+        resultEl.querySelector(".score").classList.remove("bad");
+      } else {
+        resultEl.querySelector(".score").classList.add("bad");
+      }
+    });
+
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      const quizForm = document.getElementById("quizForm");
+      quizForm.reset();
+      modules.forEach((m, idx) => {
+        const exp = document.getElementById(`explanation_${idx}`);
+        if (exp) exp.style.display = "none";
+      });
+      document.getElementById("quizResult").style.display = "none";
+    });
+  </script>
+</body>
+</html>
